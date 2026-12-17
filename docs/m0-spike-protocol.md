@@ -239,7 +239,7 @@ Copy those two lines into your report. If you see `COREML = 0`, or a load error,
 
 ## 5. Step 3 — convert NudeNet `320n` to CoreML
 
-NudeNet is the nudity detector: a YOLOv8n-based model with a 320×320 input ([NudeNet repo](https://github.com/notAI-tech/NudeNet)). It is not needed for the profanity slice, but it is the second model the product depends on, so we test its conversion now while the machine is set up. The six classes we act on are `BUTTOCKS_EXPOSED`, `FEMALE_BREAST_EXPOSED`, `FEMALE_GENITALIA_EXPOSED`, `MALE_BREAST_EXPOSED`, `ANUS_EXPOSED`, `MALE_GENITALIA_EXPOSED` (that list comes from our cloud pipeline, [`nsfw_detector.py`](https://github.com/azplus2019-png/safe-seeing-project-upload/blob/main/nsfw_detector.py)).
+NudeNet is the nudity detector: a YOLOv8n-based model with a 320×320 input ([NudeNet repo](https://github.com/notAI-tech/NudeNet)). It is not needed for the profanity slice, but it is the second model the product depends on, so we test its conversion now while the machine is set up. The six classes we act on are `BUTTOCKS_EXPOSED`, `FEMALE_BREAST_EXPOSED`, `FEMALE_GENITALIA_EXPOSED`, `MALE_BREAST_EXPOSED`, `ANUS_EXPOSED`, `MALE_GENITALIA_EXPOSED` (that list comes from our cloud pipeline, [`nsfw_detector.py`](../nsfw_detector.py)).
 
 **Use the Ultralytics export path — it is the maintained one.** Our earlier draft used `coremltools.converters.onnx`, which has since been deprecated and then removed from coremltools; on coremltools 9 expect that call to fail with an `AttributeError`.
 
@@ -575,8 +575,8 @@ nudenet_compare_output.txt, xcode console excerpt showing "Core ML model loaded"
 - Apple Xcode downloads — <https://developer.apple.com/download/all/>
 
 **Our code (the two files that define what the models must do):**
-- `nsfw_detector.py` — the six NudeNet classes we filter on: <https://github.com/azplus2019-png/safe-seeing-project-upload/blob/main/nsfw_detector.py>
-- `audio_filter.py` — the cloud profanity pipeline, `whisper.load_model("base")`: <https://github.com/azplus2019-png/safe-seeing-project-upload/blob/main/audio_filter.py>
+- `nsfw_detector.py` — the six NudeNet classes we filter on: <../nsfw_detector.py>
+- `audio_filter.py` — the cloud profanity pipeline, `whisper.load_model("base")`: <../audio_filter.py>
 
 **Our internal documents** (ask the lead to send these if you want the background — none of them are required to run this protocol):
 - `research/ondevice_feasibility_assessment.md` — where the RTF and 2× thermal budgets come from
